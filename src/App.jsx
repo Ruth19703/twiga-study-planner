@@ -4,6 +4,7 @@ import { Provider } from "react-redux";
 
 import { AppProvider, AppContext } from "./context/AppContext";
 import { store } from "./app/store";
+import useThemeEffect from "./features/ui/useThemeEffect";
 
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
@@ -16,6 +17,7 @@ import Login from "./pages/Login";
 
 function AppContent() {
   const { state, dispatch } = useContext(AppContext);
+  const theme = useThemeEffect();
 
   const [activePage, setActivePage] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -61,7 +63,7 @@ function AppContent() {
   return (
     <div
       className={`min-h-screen ${
-        state.theme === "dark"
+        theme === "dark"
           ? "bg-[#17251F] text-[#F3EBDD]"
           : "bg-[#F3EBDD] text-[#493D2D]"
       }`}
